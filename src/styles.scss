@@ -1,0 +1,65 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  color-scheme: dark; // default; the Info tab can switch to light / auto
+  @include mat.theme((
+    color: (theme-type: color-scheme, primary: mat.$yellow-palette),
+    typography: Roboto,
+    density: 0,
+  ));
+  // car-app palette: charcoal gradient, dark grey cards
+  --app-top: light-dark(#f2f2f2, #262626);
+  --app-bottom: light-dark(#ffffff, #121212);
+  --app-rail: light-dark(#ffffff, #1b1b1b);
+  --app-card: light-dark(#ffffff, #2b2b2b);
+  --app-text: light-dark(#111111, #ffffff);
+  --app-sub: light-dark(#777777, #9a9a9a);
+  --app-line: light-dark(#0000001f, #ffffff1f);
+  --app-accent: #ffc72c;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--app-text);
+  font: var(--mat-sys-body-large);
+  background: var(--app-rail); border-right: 1px solid var(--app-line);
+}
+
+.big {
+  margin: 0 0 28px;
+  font-size: clamp(56px, 9vw, 88px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+.card {
+  background: var(--app-card);
+  border: 1px solid var(--app-line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 8px;
+}
+.label {
+  margin: 24px 0 8px 4px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  color: var(--app-sub);
+}
+
+
+
+.clean-field {
+  @include mat.form-field-overrides((
+    filled-container-color: transparent,
+    filled-disabled-container-color: transparent,
+    filled-active-indicator-height: 0px,
+    filled-focus-active-indicator-height: 0px,
+  ));
+
+  /* Also hide the hover/focus tint overlay */
+  .mat-mdc-form-field-focus-overlay {
+    opacity: 0 !important;
+  }
+}
